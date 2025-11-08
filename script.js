@@ -135,3 +135,33 @@ updateActiveLink();
     navObserver.takeRecords();
   });
 });
+/*----- links -----*/
+function toggleSubmenu(el){
+  const submenu = el.nextElementSibling;
+  const arrowImg = el.querySelector('.arrow-icon');
+
+  submenu.classList.toggle('open');
+  arrowImg.classList.toggle('rotate');
+}
+
+/*mobile sideBar version */
+
+const sidebar = document.querySelector('.left-sidebar');
+
+const openBtn = document.getElementById('openSidebarBtn');
+const closeBtn = document.getElementById('closeSidebarBtn');
+
+openBtn.onclick = () => {
+   sidebar.classList.add('open');
+
+   openBtn.style.display = 'none';
+   closeBtn.style.display = 'block';
+}
+
+closeBtn.onclick = () => {
+   sidebar.classList.remove('open');
+
+   openBtn.style.display = 'block';
+   closeBtn.style.display = 'none';
+}
+
